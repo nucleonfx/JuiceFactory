@@ -1,0 +1,103 @@
+name: Build Juice Factory (Windows + macOS)
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LABEL: ${{ github.ref_type == 'tag' && github.ref_name || 'test-build' }}
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v6
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build VST3
+        run: cmake --build build --target JuiceFactory_VST3 --parallel
+      - name: Collect the plugins and their documents
+        if: success() || failure()    # a plugin that did build is still handed over
+        shell: bash
+        run: |
+          mkdir -p dist
+          for p in build/*_artefacts/Release/VST3/*.vst3; do if [ -e "$p" ]; then cp -r "$p" dist/; fi; done
+          cp LICENSE THIRD_PARTY_NOTICES.md docs/INSTALL.txt docs/JuiceFactory_Manual.pdf dist/
+          ls dist
+      - name: Build the JUCE-free tests (MSVC)
+        run: cmake --build build --target unit_test detune_test reverb_engine_test reverb_test delay_test rack_test
+      - name: JUCE-free tests (MSVC)
+        shell: bash                   # stops at the first test that fails; PowerShell would only look at the last one
+        run: for t in unit detune reverb_engine reverb delay rack; do echo "== $t"; build/${t}_test.exe; done
+      - uses: actions/upload-artifact@v6
+        if: success() || failure()    # keep the plugins even if a test step failed (the log says which)
+        with:
+          name: JuiceFactory-Windows
+          path: dist/
+
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v6
+      - name: "Configure (universal build: Apple silicon + Intel)"
+        run: >
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=10.15
+      - name: Build VST3 + AU
+        run: >
+          cmake --build build --parallel --target
+          JuiceFactory_VST3
+          JuiceFactory_AU
+      - name: JUCE-free tests (Apple clang, FMA contraction on arm64)
+        run: |
+          cmake --build build --target unit_test detune_test reverb_engine_test reverb_test delay_test rack_test
+          build/unit_test
+          build/detune_test
+          build/reverb_engine_test
+          build/reverb_test
+          build/delay_test
+          build/rack_test
+      - name: Reference harness (Apple clang, arm64; informative)
+        continue-on-error: true
+        run: sh tests/run_ref.sh
+      - name: Zip (keeps the bundle structure)
+        if: success() || failure()
+        run: |
+          mkdir -p dist/VST3 dist/AU
+          for p in build/*_artefacts/Release/VST3/*.vst3; do if [ -e "$p" ]; then cp -R "$p" dist/VST3/; fi; done
+          for p in build/*_artefacts/Release/AU/*.component; do if [ -e "$p" ]; then cp -R "$p" dist/AU/; fi; done
+          cp LICENSE THIRD_PARTY_NOTICES.md docs/INSTALL.txt docs/JuiceFactory_Manual.pdf dist/
+          (cd dist && zip -r -y "$GITHUB_WORKSPACE/JuiceFactory-$LABEL-macOS.zip" .)
+      - uses: actions/upload-artifact@v6
+        if: success() || failure()
+        with:
+          name: JuiceFactory-macOS
+          path: JuiceFactory-*-macOS.zip
+
+  # A tag such as v1.0 also makes a draft release with both downloads. Nobody sees it until it is published.
+  release:
+    if: github.ref_type == 'tag'
+    needs: [windows, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          path: downloads
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd "downloads/JuiceFactory-Windows" && zip -r "../../JuiceFactory-$LABEL-Windows.zip" .)
+          mv downloads/JuiceFactory-macOS/*.zip .
+          gh release create "$LABEL" --draft --verify-tag --title "Juice Factory $LABEL" --notes-file docs/RELEASE_NOTES.md ./JuiceFactory-*.zip
