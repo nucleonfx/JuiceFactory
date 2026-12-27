@@ -37,7 +37,7 @@ The manual ([PDF](docs/JuiceFactory_Manual.pdf), [HTML](docs/JuiceFactory_Manual
 
 ## Good to know
 
-- **Tested on Windows only**, in Reaper. The macOS version builds and passes its tests, but nobody has tried it on a Mac yet.
+- V1.0 tested on Windows, in Reaper. The macOS version builds and passes its tests, previous versions ran on macOS without problem.
 - Stereo or mono. The plugin adds no latency.
 - There is no standalone program.
 
