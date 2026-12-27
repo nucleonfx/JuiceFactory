@@ -1,0 +1,28 @@
+{
+  "formats": [
+    "VST3",
+    "AU"
+  ],
+  "signed": false,
+  "manual": "docs/JuiceFactory_Manual.pdf",
+  "notes": [
+    "Tested on Windows. The macOS version has not been tried on a Mac yet."
+  ],
+  "plugins": [
+    {
+      "order": 1,
+      "name": "Juice Factory",
+      "file": "Juice Factory",
+      "description": "Effects rack for guitar: detune, delay, reverb and ambient in one window.",
+      "about": "Run the effects one after the other or side by side. Start from one of the eight factory presets, or save your own.",
+      "tags": [
+        "rack",
+        "multi-effect",
+        "guitar"
+      ],
+      "picture": "docs/pictures/3u.png",
+      "thumbnail": "docs/gallery/juice-factory.png",
+      "audio": "docs/gallery/juice-factory.mp3"
+    }
+  ]
+}
