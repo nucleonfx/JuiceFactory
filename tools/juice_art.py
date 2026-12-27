@@ -199,7 +199,7 @@ def picture(surface, path, quality=93):
     tmp = path + ".png"; surface.write_to_png(tmp); im = Image.open(tmp).convert("RGB"); os.remove(tmp); im.save(path, quality=quality, subsampling=0) if path.endswith(".jpg") else im.save(path)
 
 # ---------------------------------------------------------------- the cards: after a click on a name or on the logo
-PAGE = "https://github.com/rutgerockhorst/JuiceFactory"        # opens with a click on the link of the rack's card
+PAGE = "https://github.com/nucleonfx/JuiceFactory"        # opens with a click on the link of the rack's card
 def about():
     def logo(p, x, base):
         size = fit(p.x, NAME, 252); a, e = ink(p.x, NAME, size, size * .05); one_line(p.x, x - (e - a) / 2, base, size, 1.7, True)

@@ -5,4 +5,4 @@ First public release. An effects rack for guitar: detune, delay, reverb and ambi
 - This release was tested on Windows. Previous version ran on Mac without fault.
 - The manual is in the zip.
 
-The four effects as single plugins, and a noise gate, are in a separate repo: [Juice Packs](https://github.com/rutgerockhorst/JuicePacks).
+The four effects as single plugins, and a noise gate, are in a separate repo: [Juice Packs](https://github.com/nucleonfx/JuicePacks).

@@ -18,4 +18,4 @@ The plugin is not signed or notarised, so macOS blocks it. Run these lines once 
 LICENCE AND SOURCE CODE
 Copyright (C) 2026 Rutger Ockhorst (Nucleon FX)
 Free software under the GNU Affero General Public License, version 3 (see LICENSE), without any warranty.
-Source code of this version: https://github.com/rutgerockhorst/JuiceFactory/tree/v1.0
+Source code of this version: https://github.com/nucleonfx/JuiceFactory/tree/v1.0

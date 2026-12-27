@@ -11,11 +11,11 @@ An effects rack for guitar: detune, delay, reverb and ambient in one window, in 
 | Blueberry Hall | natural reverb, from a small room to a cathedral | space |
 | Grape Escape | ambient reverb: long pads, with a shimmer | ambient |
 
-The four effects as single plugins, and a noise gate, are in a separate repo: [Juice Packs](https://github.com/rutgerockhorst/JuicePacks).
+The four effects as single plugins, and a noise gate, are in a separate repo: [Juice Packs](https://github.com/nucleonfx/JuicePacks).
 
 ## Download and install
 
-Get the zip for your system from the [Releases page](https://github.com/rutgerockhorst/JuiceFactory/releases).
+Get the zip for your system from the [Releases page](https://github.com/nucleonfx/JuiceFactory/releases).
 
 - **Windows (Windows 10 or later, 64-bit):** copy the `Juice Factory.vst3` folder to `C:\Program Files\Common Files\VST3`.
 - **macOS (10.15 or later, Apple silicon and Intel):** copy the `Juice Factory.vst3` folder to `~/Library/Audio/Plug-Ins/VST3`. For Logic and GarageBand, copy `Juice Factory.component` to `~/Library/Audio/Plug-Ins/Components`.
