@@ -18,7 +18,10 @@
       "tags": [
         "rack",
         "multi-effect",
-        "guitar"
+        "guitar",
+	"Delay",
+	"Reverb",
+	"Detune"
       ],
       "picture": "docs/pictures/3u.png",
       "thumbnail": "docs/gallery/juice-factory.png",
